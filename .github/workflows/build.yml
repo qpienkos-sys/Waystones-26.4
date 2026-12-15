@@ -1,0 +1,24 @@
+name: Build Waystones 26.4
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and validate official release, patch recipes
+        run: python patch_waystones.py
+      - name: Upload server mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: sswaystones-1.3.3-mc26.4-recipefix
+          path: dist/sswaystones-1.3.3+mc26.4-recipefix.jar
+          if-no-files-found: error
