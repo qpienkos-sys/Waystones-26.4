@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a recipe-only patch of the official sswaystones 26.4 Fabric release."""
+import copy
 import hashlib
 import io
 import json
@@ -72,7 +73,8 @@ def patch(original, output):
         with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as target:
             for info in source.infolist():
                 if info.filename not in changes:
-                    target.writestr(info, source.read(info))
+                    # writestr mutates ZipInfo (including header_offset). Preserve the source metadata.
+                    target.writestr(copy.copy(info), source.read(info))
             for name, content in changes.items():
                 target.writestr(name, content)
         with zipfile.ZipFile(output) as target:
