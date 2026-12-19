@@ -29,7 +29,7 @@ jobs:
         run: python patch_features.py upstream
       - name: Compile with Minecraft 26.4 mappings and dependencies
         working-directory: upstream
-        run: gradle remapJar --stacktrace --no-daemon
+        run: gradle build --stacktrace --no-daemon
       - name: Apply existing custom crafting recipes and validate jar
         run: |
           python patch_waystones.py 'upstream/build/libs/sswaystones-1.3.3+mc26.4.jar'
