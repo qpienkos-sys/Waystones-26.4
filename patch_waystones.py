@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Build a recipe-only patch of the official sswaystones 26.4 Fabric release."""
+"""Apply custom recipes to a locally built or official sswaystones 26.4 Fabric release."""
 import copy
 import hashlib
 import io
 import json
 import pathlib
+import sys
 import re
 import urllib.request
 import zipfile
 
 VERSION_ID = "zsWJAbWj"
-OUTPUT = pathlib.Path("dist/sswaystones-1.3.3+mc26.4-recipefix.jar")
+OUTPUT = pathlib.Path("dist/sswaystones-1.3.3+mc26.4-pinboat.jar")
 STYLES = {"waystone": "stone_bricks", **{
     f"{material}_waystone": material for material in (
         "deepslate_bricks", "end_stone_bricks", "mud_bricks", "nether_bricks",
@@ -89,6 +90,12 @@ def patch(original, output):
     print(f"Output: {output}")
 
 def main():
+    if len(sys.argv) > 1:
+        upstream_jar = pathlib.Path(sys.argv[1])
+        if not upstream_jar.is_file():
+            raise FileNotFoundError(upstream_jar)
+        patch(upstream_jar.read_bytes(), OUTPUT)
+        return
     version = json.loads(download(f"https://api.modrinth.com/v2/version/{VERSION_ID}"))
     if (version["id"] != VERSION_ID or "26.4" not in version["game_versions"]
             or "fabric" not in version["loaders"]):
