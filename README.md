@@ -4,7 +4,7 @@ Built from the MIT-licensed [sswaystones](https://github.com/sylvxa/sswaystones)
 
 ## New features
 - **Take boats with you:** Teleporting while riding a boat, chest boat or raft teleports the root boat and its **passenger tree** (including villagers and players), across dimensions as well. Normal on-foot teleportation is unchanged. XP is charged only after a successful teleport.
-- **Pin favorite waystones:** In the Java waystone GUI, **Shift + right-click** an entry to pin/unpin it. Pinned waystones show a star and appear first. Pin lists are saved per player and survive server restarts. Normal **left-click** teleports, normal **right-click** retains the existing Forget action where permitted. Deleted waystones are also unpinned.
+- **Pin favorite waystones:** In the Java waystone GUI, **Shift + left-click** an entry to pin/unpin it. Pinned waystones show a star and appear first. Pin lists are saved per player and survive server restarts. Normal **left-click** teleports, normal **right-click** retains the existing Forget action where permitted. Deleted waystones are also unpinned.
 - **Crafting:** Portable waystone uses amethyst corners, pearls on edges, and gold ingot center. Twelve matching placed waystones use six themed blocks with a portable waystone at the center. Recipe unlock advancements are included.
 
 ## Installation
