@@ -8,17 +8,42 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download and validate official release, patch recipes
-        run: python patch_waystones.py
-      - name: Upload server mod
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.0'
+      - name: Get pinned MIT-licensed Server-Side Waystones 1.3.3 source
+        run: |
+          git clone https://github.com/sylvxa/sswaystones.git upstream
+          git -C upstream checkout 0e860b88768bc5994c57c84febc292ead9e79e65
+      - name: Apply boat teleport + pinned waystone features
+        run: python patch_features.py upstream
+      - name: Compile with Minecraft 26.4 mappings and dependencies
+        working-directory: upstream
+        run: gradle remapJar --stacktrace --no-daemon
+      - name: Apply existing custom crafting recipes and validate jar
+        run: |
+          python patch_waystones.py 'upstream/build/libs/sswaystones-1.3.3+mc26.4.jar'
+          python - <<'PY'
+          import zipfile
+          path = 'dist/sswaystones-1.3.3+mc26.4-pinboat.jar'
+          with zipfile.ZipFile(path) as jar:
+              assert any(p.endswith('JavaViewerGui.class') for p in jar.namelist())
+              assert any(p.endswith('PlayerData.class') for p in jar.namelist())
+              assert jar.testzip() is None
+          PY
+      - name: Upload playable server mod
         uses: actions/upload-artifact@v4
         with:
-          name: sswaystones-1.3.3-mc26.4-recipefix
-          path: dist/sswaystones-1.3.3+mc26.4-recipefix.jar
+          name: sswaystones-1.3.3-mc26.4-pinboat
+          path: dist/sswaystones-1.3.3+mc26.4-pinboat.jar
           if-no-files-found: error
