@@ -66,8 +66,8 @@ patch("gui/JavaViewerGui.java", [
      "            else\n"
      "                element.glow(true);",
      "            element.setLore(List.of(\n"
-     "                    Component.literal(pinned ? \"★ Pinned (Shift + right-click to unpin)\"\n"
-     "                                             : \"Shift + right-click to pin\").withStyle(ChatFormatting.AQUA),\n"
+     "                    Component.literal(pinned ? \"★ Pinned (Shift + left-click to unpin)\"\n"
+     "                                             : \"Shift + left-click to pin\").withStyle(ChatFormatting.AQUA),\n"
      "                    Component.literal(\"Left click: teleport | Right click: forget (if available)\")\n"
      "                            .withStyle(ChatFormatting.GRAY),\n"
      "                    Component.nullToEmpty(record.getOwnerName())));\n"
@@ -75,7 +75,7 @@ patch("gui/JavaViewerGui.java", [
     ("            element.setCallback((index, type, action, gui) -> {\n"
      "                if (type.isRight) {",
      "            element.setCallback((index, type, action, gui) -> {\n"
-     "                if (type.isRight && type.shift) {\n"
+     "                if (type.isLeft && type.shift) {\n"
      "                    PlayerData data = WaystoneStorage.getPlayerState(player);\n"
      "                    if (!data.pinnedWaystones.remove(record.getHash()))\n"
      "                        data.pinnedWaystones.add(record.getHash());\n"
